@@ -1782,6 +1782,8 @@ function currentSpread(){
 
 // --- Son (synthétisé, aucun fichier) ---
 let ac=null,noiseBuf=null;
+// filet de sécurité : le son se réveille au premier appui clavier/souris si le navigateur l'avait mis en pause
+for(const ev of['keydown','pointerdown'])addEventListener(ev,()=>{if(ac&&ac.state==='suspended')ac.resume().catch(()=>{})},true);
 function audio(){
   if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate*0.4;noiseBuf=ac.createBuffer(1,n,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}catch(e){ac=null}}
   if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});

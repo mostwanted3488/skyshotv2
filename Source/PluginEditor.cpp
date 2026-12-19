@@ -1,5 +1,6 @@
 #include "PluginEditor.h"
 #include "BinaryData.h"
+#include <cstdlib>
 
 namespace
 {
@@ -22,6 +23,10 @@ namespace
 
     juce::WebBrowserComponent::Options browserOptions()
     {
+       #if JUCE_WINDOWS
+        // Le son du jeu doit démarrer même quand on lance la partie à la manette (pas de clic = pas de "geste" pour le navigateur)
+        _wputenv_s (L"WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", L"--autoplay-policy=no-user-gesture-required");
+       #endif
         return juce::WebBrowserComponent::Options{}
             .withBackend (juce::WebBrowserComponent::Options::Backend::webview2)
             .withWinWebView2Options (juce::WebBrowserComponent::Options::WinWebView2{}
