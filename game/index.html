@@ -2174,17 +2174,19 @@ const apolloTex=new THREE.TextureLoader().load('apollo.webp');apolloTex.colorSpa
 const hs5Tex=new THREE.TextureLoader().load('hs5.webp');hs5Tex.colorSpace=THREE.SRGBColorSpace;
 const cheTex=new THREE.TextureLoader().load('che.webp');cheTex.colorSpace=THREE.SRGBColorSpace;
 const nettTex=new THREE.TextureLoader().load('nett.webp');nettTex.colorSpace=THREE.SRGBColorSpace;
+const twoTex=new THREE.TextureLoader().load('2ho.webp');twoTex.colorSpace=THREE.SRGBColorSpace;
 // Ennemis en image : texture, proportions, hauteur (unités rig), seuil de transparence, pulsation sur le temps, décollage du sol
 const SPRITES={
   'Xav':{tex:poteTex,ratio:POTE_RATIO,h:4.4,alpha:0.4},
   'Che':{tex:cheTex,ratio:436/640,h:4.4,alpha:0.4},
   'Nett':{tex:nettTex,ratio:577/640,h:4.2,alpha:0.4},
+  '2ho':{tex:twoTex,ratio:257/724,h:4.5,alpha:0.4},
   'FL Studio':{tex:flTex,ratio:FL_RATIO,h:3.9,alpha:0.15,pulse:true},
   'Apollo Twin':{tex:apolloTex,ratio:535/512,h:3.2,alpha:0.4,pulse:true,lift:0.4},
   'Yamaha HS5':{tex:hs5Tex,ratio:391/572,h:4.0,alpha:0.4,pulse:true},
 };
 // Ennemis actifs (les autres modèles restent dans le code, prêts à être remis) : 'Enceinte','Micro','Ordi','Piano Roll','Platine','Casque'
-const BOT_TYPES=['Xav','Che','Nett','FL Studio','Apollo Twin','Yamaha HS5'];
+const BOT_TYPES=['Xav','Che','Nett','2ho','FL Studio','Apollo Twin','Yamaha HS5'];
 function makeBot(i){
   const type=BOT_TYPES[i%BOT_TYPES.length];
   const g=new THREE.Group();g.scale.setScalar(BOT_SCALE);scene.add(g);
@@ -2250,10 +2252,10 @@ function makeBot(i){
   // Hitbox larges invisibles : corps et "tête" (haut de l'objet) faciles à toucher
   const ghost=new THREE.MeshBasicMaterial({visible:false});
   const hb=new THREE.Mesh(new THREE.BoxGeometry(2.5,3.0,1.7),ghost);hb.position.y=1.2;hipsG.add(hb);hit(hb,false);
-  const hh=new THREE.Mesh(new THREE.BoxGeometry(2.4,1.4,1.9),ghost);hh.position.y=(type==='Xav'||type==='Che'||type==='Nett')?3.75:3.3;hipsG.add(hh);hit(hh,true);
+  const hh=new THREE.Mesh(new THREE.BoxGeometry(2.4,1.4,1.9),ghost);hh.position.y=(type==='Xav'||type==='Che'||type==='Nett'||type==='2ho')?3.75:3.3;hipsG.add(hh);hit(hh,true);
   // Pas d'arme : l'objet tire depuis sa face avant (woofer, grille du micro, écran, vinyle…)
   b.arms=new THREE.Group();b.gun=new THREE.Group();
-  const MUZ={'Yamaha HS5':[0,2.6,-0.6],'Apollo Twin':[0,2.0,-0.6],'FL Studio':[0,1.8,-0.6],Xav:[0,2.6,-0.6],Che:[0,2.4,-0.6],Nett:[0,2.4,-0.6],Enceinte:[0,1.1,-0.95],Micro:[0,3.0,-0.95],Ordi:[0,3.2,-0.25],'Piano Roll':[0,1.6,-0.3],Platine:[0,2.9,-0.25],Casque:[0,2.5,-0.7]}[type];
+  const MUZ={'Yamaha HS5':[0,2.6,-0.6],'Apollo Twin':[0,2.0,-0.6],'FL Studio':[0,1.8,-0.6],Xav:[0,2.6,-0.6],Che:[0,2.4,-0.6],'2ho':[0,2.6,-0.6],Nett:[0,2.4,-0.6],Enceinte:[0,1.1,-0.95],Micro:[0,3.0,-0.95],Ordi:[0,3.2,-0.25],'Piano Roll':[0,1.6,-0.3],Platine:[0,2.9,-0.25],Casque:[0,2.5,-0.7]}[type];
   b.muzzle=new THREE.Object3D();b.muzzle.position.set(...MUZ);hipsG.add(b.muzzle);
   // Mouvement : sautille quand il se déplace, rebondit sur le temps, penche dans sa course
   const ownAnim=b.anim;
