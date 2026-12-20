@@ -31,7 +31,7 @@ juce_add_plugin(SkyshotV2
 juce_add_binary_data(SkyshotGame
     SOURCES
         game/index.html
-        game/2ho.webp game/apollo.webp game/che.webp game/fl.webp game/hs5.webp game/nett.webp game/pote.webp
+        game/2ho.webp game/osama.webp game/apollo.webp game/che.webp game/fl.webp game/hs5.webp game/nett.webp game/pote.webp
         game/sfx/deagle.mp3 game/sfx/deaglecock.mp3 game/sfx/hit.mp3
         game/sfx/m4.mp3 game/sfx/m4reload.mp3 game/sfx/m82.mp3)
 
